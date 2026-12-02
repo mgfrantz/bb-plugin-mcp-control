@@ -1,0 +1,29 @@
+# bb-plugin-mcp-control (`MCP Control`)
+
+Non-destructive MCP server on/off manager and live agent reloader for [BB](https://getbb.app).
+
+## Features
+
+- **Cross-agent MCP matrix** (`/plugins/mcp-control/mcps`): manage user/global and project-scope MCP servers across **Claude Code**, **Codex**, **Grok Build**, **Pi**, **OpenCode**, **OMP**, **Antigravity (`agy`)**, plus opt-in **Cursor** and **VS Code** adapters across every enrolled BB machine.
+- **Non-destructive editing**: uses native disable flags, per-project overrides (`~/.claude.json`, `~/.grok/config.toml`, `.pi/mcp.json`), or `0600` host-local stashes without touching committed `.mcp.json` files or stripping comments/formatting.
+- **Security & integrity**: strips secret env/header values before leaving the host, protects files with SHA-256 compare-and-swap (CAS), keeps rolling `0600` backups on the host, and preserves symlinks.
+- **Integrated Agent Reload**: marks affected threads dirty on toggle and increments `BB_MCP_CONTROL_RELOAD_EPOCH` via `bb.providers.experimental_contributeEnv` when you click **Reload** in the thread header or composer popover (or run `bb mcp-control reload`).
+- **CLI & Agent Skill**: `bb mcp-control list | enable | disable | reload | status | restore`, paired with `skills/mcp-control/SKILL.md`.
+
+## Install
+
+```bash
+bb plugin install https://github.com/mgfrantz/bb-plugin-mcp-control
+# Or pin to a semver range:
+bb plugin install git:https://github.com/mgfrantz/bb-plugin-mcp-control.git@^0.1.0
+```
+
+## Development
+
+```bash
+npm install
+npm run typecheck
+npm test
+npm run build
+bb plugin install .
+```
