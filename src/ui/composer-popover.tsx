@@ -101,6 +101,15 @@ export function ComposerMcpAction() {
       ? findAdapterForProvider(composer.selection.providerId)?.id ?? null
       : null);
 
+  const projectServers = useMemo(
+    () => servers.filter((s) => s.scope === "project"),
+    [servers],
+  );
+  const userServers = useMemo(
+    () => servers.filter((s) => s.scope === "user"),
+    [servers],
+  );
+
   if (!threadId || !agentAdapterId) {
     return null;
   }
@@ -110,15 +119,6 @@ export function ComposerMcpAction() {
   const isDirty = status?.dirty === true;
   const adapterLabel =
     getAdapterDefinition(agentAdapterId)?.shortName ?? agentAdapterId;
-
-  const projectServers = useMemo(
-    () => servers.filter((s) => s.scope === "project"),
-    [servers],
-  );
-  const userServers = useMemo(
-    () => servers.filter((s) => s.scope === "user"),
-    [servers],
-  );
 
   const handleToggle = async (rec: McpServerRecord, checked: boolean) => {
     setBusyServer(`${rec.scope}:${rec.serverName}`);

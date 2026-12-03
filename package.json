@@ -1,6 +1,6 @@
 {
   "name": "bb-plugin-mcp-control",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "keywords": [
     "bb-plugin",
@@ -29,6 +29,14 @@
     "app": "./app.tsx",
     "skills": [
       "skills"
+    ]
+  },
+  "bbMarketplace": {
+    "category": "agents-and-providers",
+    "screenshots": [
+      "./screenshots/mcp-control/mcp-matrix.jpg",
+      "./screenshots/mcp-control/composer-popover.jpg",
+      "./screenshots/mcp-control/settings.jpg"
     ]
   },
   "scripts": {

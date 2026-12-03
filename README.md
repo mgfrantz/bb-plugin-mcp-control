@@ -10,6 +10,23 @@ Non-destructive MCP server on/off manager and live agent reloader for [BB](https
 - **Integrated Agent Reload**: marks affected threads dirty on toggle and increments `BB_MCP_CONTROL_RELOAD_EPOCH` via `bb.providers.experimental_contributeEnv` when you click **Reload** in the thread header or composer popover (or run `bb mcp-control reload`).
 - **CLI & Agent Skill**: `bb mcp-control list | enable | disable | reload | status | restore`, paired with `skills/mcp-control/SKILL.md`.
 
+## Screenshots
+
+### Multi-Agent MCP Matrix & Reload Toolbar
+Toggle project and user/global MCP servers across coding agents and reload dirty threads.
+
+![MCP Control Matrix](./screenshots/mcp-control/mcp-matrix.jpg)
+
+### Composer MCP Popover
+Toggle servers directly from the thread composer and reload the active agent before sending your next turn.
+
+![Composer MCP Popover](./screenshots/mcp-control/composer-popover.jpg)
+
+### Settings & Adapter Coverage
+Configure auto-reload behavior, opt-in IDE adapters, custom reloadable providers, and rolling config backup retention.
+
+![MCP Control Settings](./screenshots/mcp-control/settings.jpg)
+
 ## Install
 
 ```bash
