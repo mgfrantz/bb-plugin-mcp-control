@@ -44,3 +44,9 @@ npm test
 npm run build
 bb plugin install .
 ```
+
+## Releases
+
+GitHub Actions checks pull requests and pushes to `main` by running type checking, tests, the BB build, and the marketplace preflight. To release, run `npm version patch --no-git-tag-version` (or choose `minor` or `major`) and merge the updated `package.json` and `package-lock.json` into `main`.
+
+Once the checks pass, the workflow creates a `vX.Y.Z` tag at the validated commit if the package version is newer than the latest stable tag. The [BB Marketplace](https://getbb.app/marketplace/mcp-control) picks it up on its next crawl, usually within 30 minutes.
